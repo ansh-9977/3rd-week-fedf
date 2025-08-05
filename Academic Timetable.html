@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Academic Timetable</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #000;
+      text-align: center;
+      padding: 10px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Academic Timetable</h2>
+  <table>
+    <tr>
+      <th>Day</th>
+      <!-- Time slots from 1 to 9 only for simplification -->
+      <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+      <th>6</th><th>7</th><th>8</th><th>9</th>
+    </tr>
+
+    <!-- Monday -->
+    <tr>
+      <td>Monday</td>
+      <td colspan="2">24AD2001-L-S-13<br>RoomNo-H101</td>
+      <td colspan="2">24SC2202-L-S-11<br>RoomNo-H101</td>
+      <td colspan="5">-</td>
+    </tr>
+
+    <!-- Tuesday -->
+    <tr>
+      <td>Tuesday</td>
+      <td>24DSC01-S-S-11<br>RoomNo-H305</td>
+      <td>24DSC01-S-S-11<br>RoomNo-H305</td>
+      <td>24SC2006-P-S-12<br>RoomNo-HC-15B</td>
+      <td>24SC2006-P-S-12<br>RoomNo-HC-15B</td>
+      <td>24AD2001-P-S-13<br>RoomNo-HC-15C</td>
+      <td>24AD2001-P-S-13<br>RoomNo-HC-15C</td>
+      <td colspan="2">24UC0022-P-S-10<br>RoomNo-H007</td>
+      <td>-</td>
+    </tr>
+
+    <!-- Wednesday -->
+    <tr>
+      <td>Wednesday</td>
+      <td>24AD2103-L-S-11<br>RoomNo-H107</td>
+      <td>24AD2103-L-S-11<br>RoomNo-H107</td>
+      <td>24MT2019-T-S-12<br>RoomNo-H101</td>
+      <td>24MT2019-T-S-12<br>RoomNo-H101</td>
+      <td>24AD2103-P-S-11<br>RoomNo-HC-15A</td>
+      <td>24AD2103-P-S-11<br>RoomNo-HC-15A</td>
+      <td colspan="3">-</td>
+    </tr>
+
+    <!-- Thursday -->
+    <tr>
+      <td>Thursday</td>
+      <td colspan="2">24SC2006-L-S-12<br>RoomNo-H306</td>
+      <td colspan="2">24MT2019-L-S-12<br>RoomNo-H101</td>
+      <td colspan="2">-</td>
+      <td colspan="2">24AD2103-L-S-11<br>RoomNo-H003</td>
+      <td>-</td>
+    </tr>
+
+    <!-- Friday -->
+    <tr>
+      <td>Friday</td>
+      <td colspan="2">24SC2202-P-S-11<br>RoomNo-HC-15B</td>
+      <td colspan="2">24SC2006-S-S-12<br>RoomNo-H103</td>
+      <td colspan="2">23UC0013-S-S-13<br>RoomNo-H107</td>
+      <td colspan="2">23UC0013-S-S-13<br>RoomNo-H107</td>
+      <td>-</td>
+    </tr>
+
+    <!-- Saturday -->
+    <tr>
+      <td>Saturday</td>
+      <td colspan="2">24DSC01-S-S-11<br>RoomNo-H305</td>
+      <td colspan="2">24AD2001-L-S-13<br>RoomNo-H101</td>
+      <td colspan="2">24AD2001-L-S-13<br>RoomNo-H102</td>
+      <td colspan="2">24DSC01-L-S-11<br>RoomNo-H003</td>
+      <td>-</td>
+    </tr>
+  </table>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
